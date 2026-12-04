@@ -163,6 +163,13 @@ footer{border-top:1px solid var(--line);padding:30px 18px 44px;text-align:center
 footer p{max-width:720px;margin:0 auto 8px}
 footer b{color:var(--bone)}
 
+.cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:720px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:rgba(20,8,13,.96);border:1px solid var(--red);border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.7);backdrop-filter:blur(8px)}
+.cookies p{font-size:14px;color:var(--bone);flex:1;min-width:220px}
+.cookies div{display:flex;gap:8px}
+.cookies .btn{font-size:14px;padding:10px 18px;border-radius:10px}
+.cookies .btn::after{display:none}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
 </style>
 </head>
@@ -234,6 +241,35 @@ footer b{color:var(--bone)}
   function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function linkFora(a, url){ a.href=url; a.target='_blank'; a.rel='noopener sponsored'; }
 
+  /* Google Analytics: só liga se SITE.analytics tiver o ID (G-XXXXXXXXXX) em produtos.js
+     e só depois que o visitante aceitar os cookies. */
+  if(S.analytics){
+    var ligarGA=function(){
+      window.dataLayer=window.dataLayer||[]; window.gtag=function(){ dataLayer.push(arguments); };
+      gtag('js',new Date()); gtag('config',S.analytics);
+      var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+S.analytics; document.head.appendChild(g);
+      document.addEventListener('click',function(e){
+        var a=e.target.closest&&e.target.closest('a[target=_blank]'); if(!a) return;
+        var nome=(a.querySelector('h4')||a.querySelector('span')||{}).textContent||a.getAttribute('data-nome')||'produto';
+        gtag('event','clique_produto',{produto:nome.trim().slice(0,90),link:a.href});
+      });
+    };
+    var escolha=null; try{ escolha=localStorage.getItem('cookies'); }catch(e){}
+    if(escolha==='sim') ligarGA();
+    else if(escolha!=='nao'){
+      var av=el('div','cookies');
+      av.appendChild(el('p',null,'Usamos cookies do Google Analytics só para contar visitas e cliques. Nada de dados pessoais. Pode ser?'));
+      var bs=el('div'); var sim=el('button','btn','Aceitar'); var nao=el('button','btn fantasma','Recusar'); bs.appendChild(nao); bs.appendChild(sim); av.appendChild(bs);
+      var fechar=function(v){ try{ localStorage.setItem('cookies',v); }catch(e){} av.remove(); if(v==='sim') ligarGA(); };
+      sim.onclick=function(){ fechar('sim'); }; nao.onclick=function(){ fechar('nao'); };
+      document.body.appendChild(av);
+    }
+    var pp=el('p',null,'Este site usa o Google Analytics para medir visitas e cliques, apenas se você aceitar os cookies. ');
+    var rev=el('a',null,'Mudar minha escolha'); rev.href='#'; rev.style.textDecoration='underline';
+    rev.onclick=function(e){ e.preventDefault(); try{ localStorage.removeItem('cookies'); }catch(x){} location.reload(); };
+    pp.appendChild(rev); document.querySelector('footer').appendChild(pp);
+  }
+
   /* textos */
   document.title = S.nome + ' — os itens mais assombrosos da Shopee';
   $('logo').textContent = S.nome;
@@ -251,7 +287,7 @@ footer b{color:var(--bone)}
   [['★ '+D.nota,'estrela'],[D.avaliacoes],[D.vendidos]].forEach(function(p){ $('d-prova').appendChild(el('span',p[1],p[0])); });
   D.modelos.forEach(function(m){ $('d-modelos').appendChild(el('span',null,m)); });
   var pg=$('d-preco'); pg.appendChild(el('small',null,'a partir de ')); pg.appendChild(document.createTextNode('R$ '+D.preco));
-  linkFora($('d-link'), D.link);
+  linkFora($('d-link'), D.link); $('d-link').setAttribute('data-nome',D.nome+' (destaque)');
   D.fotos.slice(0,4).forEach(function(f){ var d=el('div'); var i=new Image(); i.src=f; i.alt=D.nome; i.draggable=false; d.appendChild(i); $('prisma').appendChild(d); });
 
   /* categorias + cards */

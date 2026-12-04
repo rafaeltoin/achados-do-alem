@@ -20,6 +20,9 @@ window.SITE = {
   nome: "Achados do Além",
   slogan: "Os itens mais assombrosos da Shopee. Escolhidos a dedo. Dedo de quem, a gente não sabe.",
   atualizado: "04/12/2026",
+  /* ID de medição do Google Analytics (formato G-XXXXXXXXXX).
+     Vazio = sem contagem de visitas e sem aviso de cookies. */
+  analytics: "G-CXTD8HK17V",
 };
 
 /* Produto em destaque (o prisma 3D giratório) */
