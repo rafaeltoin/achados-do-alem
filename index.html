@@ -18,7 +18,7 @@
   --ring-w:190px; --ring-r:300px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 body{background:var(--bg);color:var(--bone);font-family:Outfit,system-ui,sans-serif;overflow-x:hidden;line-height:1.45}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -33,6 +33,8 @@ img{display:block;max-width:100%}
   animation:neblina 26s ease-in-out infinite alternate}
 @keyframes neblina{to{transform:translateX(18%)}}
 main,header,footer,.faixa{position:relative;z-index:2}
+/* a faixa inclinada passa uns pixels da borda; no iPhone isso alarga a página e aumenta o texto */
+main{overflow-x:hidden;overflow-x:clip}
 
 /* ---------- topo ---------- */
 .topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -173,7 +175,7 @@ h2 em{font-style:normal;color:var(--red);text-shadow:0 0 22px rgba(255,35,55,.6)
   /* anel 3D vira faixa de fotos que rola para o lado */
   .hero-in{min-width:0}
   /* fotos passam sozinhas em loop infinito (a lista vai duplicada); segurar o dedo pausa */
-  .palco{perspective:none;height:auto;display:block;overflow:hidden;touch-action:auto;cursor:auto;margin:26px -16px 0;padding:0 0 8px}
+  .palco{perspective:none;height:auto;display:block;overflow:hidden;touch-action:auto;cursor:auto;margin:26px 0 0;padding:0 0 8px}
   .anel{display:flex;width:max-content;height:auto;transform-style:flat;will-change:transform;animation:roda 32s linear infinite}
   .palco:active .anel{animation-play-state:paused}
   .anel a{position:relative;inset:auto;flex:0 0 132px;height:176px;margin-right:12px;transform:none!important;backface-visibility:visible}
