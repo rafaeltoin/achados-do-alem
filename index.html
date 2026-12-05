@@ -165,6 +165,20 @@ h2 em{font-style:normal;color:var(--red);text-shadow:0 0 22px rgba(255,35,55,.6)
   .neblina{animation:none}
   .chao{filter:none}
   .anel a,.prisma div{box-shadow:none}
+  /* sem fundo animado, sem brilhos infinitos */
+  #brasas,.neblina,.lanterna,.chao,.dica{display:none}
+  h1{animation:none;text-shadow:0 0 18px rgba(255,35,55,.6),0 4px 0 #4a0510}
+  .btn::after,.destaque::before{display:none;animation:none}
+  /* anel 3D vira faixa de fotos que rola para o lado */
+  .hero-in{min-width:0}
+  .palco{perspective:none;height:auto;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:auto;cursor:auto;margin:26px -16px 0;padding:0 16px 8px}
+  .anel{display:flex;gap:12px;width:max-content;height:auto;transform:none!important;transform-style:flat;will-change:auto}
+  .anel a{position:relative;inset:auto;flex:0 0 132px;height:176px;transform:none!important;backface-visibility:visible}
+  /* cubo do destaque vira troca de fotos */
+  .cena{perspective:none;touch-action:auto;cursor:auto}
+  .prisma{transform:none!important;transform-style:flat;will-change:auto}
+  .prisma div{transform:none!important;opacity:0;transition:opacity .8s}
+  .prisma div.on{opacity:1}
 }
 
 /* ---------- final ---------- */
@@ -353,8 +367,13 @@ footer b{color:var(--bone)}
       requestAnimationFrame(quadro);
     })();
   }
-  giravel($('palco'), $('anel'), -0.22, -7);
-  giravel($('cena'), $('prisma'), 0.5, -10);
+  if(!leve){
+    giravel($('palco'), $('anel'), -0.22, -7);
+    giravel($('cena'), $('prisma'), 0.5, -10);
+  } else {
+    var fs=$('prisma').children, n=0; fs[0].classList.add('on');
+    setInterval(function(){ fs[n].classList.remove('on'); n=(n+1)%fs.length; fs[n].classList.add('on'); }, 2600);
+  }
 
   /* inclinação 3D dos cards */
   if(matchMedia('(hover:hover)').matches && !semMovimento){
@@ -378,7 +397,8 @@ footer b{color:var(--bone)}
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('ok'); io.unobserve(e.target); } }); },{threshold:.12});
   document.querySelectorAll('.revela').forEach(function(e){ io.observe(e); });
 
-  /* brasas subindo */
+  /* brasas subindo (só no computador) */
+  if(leve) return;
   var cv=$('brasas'), cx=cv.getContext('2d'), W, H, ps=[];
   function medida(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
   medida(); addEventListener('resize',medida);
