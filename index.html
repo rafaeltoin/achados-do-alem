@@ -83,6 +83,7 @@ h1 span{color:var(--bone);text-shadow:0 0 22px rgba(255,255,255,.35),0 5px 0 #3b
   overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1.2deg) scale(1.03);box-shadow:0 0 40px rgba(255,35,55,.45)}
 .faixa div{display:inline-block;animation:corre 30s linear infinite}
 @keyframes corre{to{transform:translateX(-50%)}}
+@keyframes roda{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- secoes ---------- */
 section{scroll-margin-top:64px;padding:clamp(54px,9vw,100px) clamp(14px,4vw,40px);max-width:1240px;margin:0 auto}
@@ -171,9 +172,11 @@ h2 em{font-style:normal;color:var(--red);text-shadow:0 0 22px rgba(255,35,55,.6)
   .btn::after,.destaque::before{display:none;animation:none}
   /* anel 3D vira faixa de fotos que rola para o lado */
   .hero-in{min-width:0}
-  .palco{perspective:none;height:auto;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:auto;cursor:auto;margin:26px -16px 0;padding:0 16px 8px}
-  .anel{display:flex;gap:12px;width:max-content;height:auto;transform:none!important;transform-style:flat;will-change:auto}
-  .anel a{position:relative;inset:auto;flex:0 0 132px;height:176px;transform:none!important;backface-visibility:visible}
+  /* fotos passam sozinhas em loop infinito (a lista vai duplicada); segurar o dedo pausa */
+  .palco{perspective:none;height:auto;display:block;overflow:hidden;touch-action:auto;cursor:auto;margin:26px -16px 0;padding:0 0 8px}
+  .anel{display:flex;width:max-content;height:auto;transform-style:flat;will-change:transform;animation:roda 32s linear infinite}
+  .palco:active .anel{animation-play-state:paused}
+  .anel a{position:relative;inset:auto;flex:0 0 132px;height:176px;margin-right:12px;transform:none!important;backface-visibility:visible}
   /* cubo do destaque vira troca de fotos */
   .cena{perspective:none;touch-action:auto;cursor:auto}
   .prisma{transform:none!important;transform-style:flat;will-change:auto}
@@ -371,6 +374,9 @@ footer b{color:var(--bone)}
     giravel($('palco'), $('anel'), -0.22, -7);
     giravel($('cena'), $('prisma'), 0.5, -10);
   } else {
+    /* celular: duplica as fotos do anel para a faixa emendar o fim no começo */
+    [].slice.call($('anel').children).forEach(function(a){ var c=a.cloneNode(true); c.setAttribute('aria-hidden','true'); c.tabIndex=-1; $('anel').appendChild(c); });
+    document.addEventListener('touchstart',function(){},{passive:true}); /* faz o :active (pausar ao segurar) funcionar no iPhone */
     var fs=$('prisma').children, n=0; fs[0].classList.add('on');
     setInterval(function(){ fs[n].classList.remove('on'); n=(n+1)%fs.length; fs[n].classList.add('on'); }, 2600);
   }
