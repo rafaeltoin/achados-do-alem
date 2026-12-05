@@ -153,8 +153,19 @@ h2 em{font-style:normal;color:var(--red);text-shadow:0 0 22px rgba(255,35,55,.6)
   background:linear-gradient(180deg,#ff3b4d,var(--red2));color:#fff;transition:.2s}
 .card:hover .ir{letter-spacing:.6px;box-shadow:0 8px 24px rgba(255,35,55,.55)}
 @media(max-width:560px){.info h4{font-size:13px}.preco{font-size:20px}.ir{font-size:13px;padding:10px 6px}.foto{margin:8px 8px 0}.info{padding:10px}}
-@media(hover:none){.card{animation:flutua 5s ease-in-out infinite;animation-delay:calc(var(--i)*-0.7s)}}
-@keyframes flutua{0%,100%{transform:rotateX(2deg) rotateY(-4deg)}50%{transform:rotateX(-2deg) rotateY(4deg) translateY(-5px)}}
+/* celular/tablet: versão leve. O iPhone fecha a página quando há camadas 3D demais
+   (27 cards animados + anel + prisma), então lá os cards ficam planos e sem animação infinita. */
+@media(hover:none),(max-width:640px){
+  .card,.card:hover{transform:none;transform-style:flat;transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .card.revela{transform:translateY(40px)} .card.revela.ok{transform:none}
+  .foto,.selo,.info{transform:none} .selo{transform:rotate(-4deg)}
+  .card::after{display:none}
+  .topo,.cookies{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .topo{background:rgba(10,5,8,.96)}
+  .neblina{animation:none}
+  .chao{filter:none}
+  .anel a,.prisma div{box-shadow:none}
+}
 
 /* ---------- final ---------- */
 .final{text-align:center}
@@ -238,6 +249,9 @@ footer b{color:var(--bone)}
   var S = window.SITE, D = window.DESTAQUE, C = window.CATEGORIAS;
   var $ = function(id){ return document.getElementById(id); };
   var semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* celular: imagens menores (miniatura de 320px da Shopee) e menos efeitos */
+  var leve = matchMedia('(hover:none),(max-width:640px)').matches;
+  var mini = function(u){ return leve ? u+'_tn' : u; };
   function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function linkFora(a, url){ a.href=url; a.target='_blank'; a.rel='noopener sponsored'; }
 
@@ -299,7 +313,7 @@ footer b{color:var(--bone)}
     c.itens.forEach(function(it,i){
       var a=el('a','card revela'); linkFora(a,it.link); a.style.setProperty('--i',i); a.style.transitionDelay=(i%4*70)+'ms';
       if(it.selo) a.appendChild(el('span','selo'+(/canal|máxima/i.test(it.selo)?' ouro':''),it.selo));
-      var f=el('div','foto'); var im=new Image(); im.loading='lazy'; im.src=it.img; im.alt=it.nome; f.appendChild(im); a.appendChild(f);
+      var f=el('div','foto'); var im=new Image(); im.loading='lazy'; im.decoding='async'; im.src=mini(it.img); im.alt=it.nome; f.appendChild(im); a.appendChild(f);
       var inf=el('div','info'); inf.appendChild(el('h4',null,it.nome));
       var m=el('div','meta'); m.appendChild(el('b',null,'★ '+it.nota)); m.appendChild(el('span',null,it.vendidos)); inf.appendChild(m);
       var pr=el('div','preco'); if(it.apartir) pr.appendChild(el('small',null,'a partir de')); pr.appendChild(document.createTextNode('R$ '+it.preco)); inf.appendChild(pr);
@@ -317,7 +331,7 @@ footer b{color:var(--bone)}
   anelItens.forEach(function(it,i){
     var a=el('a'); linkFora(a,it.link); a.draggable=false;
     a.style.transform='rotateY('+(i*360/anelItens.length)+'deg) translateZ(var(--ring-r))';
-    var im=new Image(); im.src=it.img; im.alt=it.nome; a.appendChild(im);
+    var im=new Image(); im.decoding='async'; im.src=mini(it.img); im.alt=it.nome; a.appendChild(im);
     a.appendChild(el('span',null,it.nome.split('—')[0].trim())); $('anel').appendChild(a);
   });
 
@@ -328,9 +342,14 @@ footer b{color:var(--bone)}
     addEventListener('pointermove',function(e){ if(!arr) return; var dx=e.clientX-x0; x0=e.clientX; moveu+=Math.abs(dx); ang+=dx*.45; v=dx*.45; });
     addEventListener('pointerup',function(){ arr=false; });
     palco.addEventListener('click',function(e){ if(moveu>8){ e.preventDefault(); } },true);
+    /* só gira enquanto está na tela */
+    var visivel=true;
+    new IntersectionObserver(function(es){ visivel=es[0].isIntersecting; }).observe(palco);
     (function quadro(){
-      if(!arr){ v+=(vel-v)*.03; if(!semMovimento) ang+=v; }
-      alvo.style.transform='rotateX('+incl+'deg) rotateY('+ang+'deg)';
+      if(visivel){
+        if(!arr){ v+=(vel-v)*.03; if(!semMovimento) ang+=v; }
+        alvo.style.transform='rotateX('+incl+'deg) rotateY('+ang+'deg)';
+      }
       requestAnimationFrame(quadro);
     })();
   }
@@ -363,13 +382,13 @@ footer b{color:var(--bone)}
   var cv=$('brasas'), cx=cv.getContext('2d'), W, H, ps=[];
   function medida(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
   medida(); addEventListener('resize',medida);
-  for(var i=0;i<(innerWidth<640?28:60);i++) ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,v:Math.random()*.5+.15,d:Math.random()*6.28});
+  for(var i=0;i<(leve?18:60);i++) ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,v:Math.random()*.5+.15,d:Math.random()*6.28});
   (function brasa(){
     cx.clearRect(0,0,W,H);
     ps.forEach(function(p){
       p.y-=p.v; p.d+=.01; p.x+=Math.sin(p.d)*.35; if(p.y<-10){ p.y=H+10; p.x=Math.random()*W; }
       cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.28);
-      cx.fillStyle='rgba(255,'+(50+p.r*40|0)+',60,'+(.25+p.r*.2)+')'; cx.shadowColor='#ff2337'; cx.shadowBlur=8; cx.fill();
+      cx.fillStyle='rgba(255,'+(50+p.r*40|0)+',60,'+(.25+p.r*.2)+')'; if(!leve){ cx.shadowColor='#ff2337'; cx.shadowBlur=8; } cx.fill();
     });
     if(!semMovimento) requestAnimationFrame(brasa);
   })();
