@@ -163,6 +163,9 @@ h2 em{font-style:normal;color:var(--red);text-shadow:0 0 22px rgba(255,35,55,.6)
   .card.revela{transform:translateY(40px)} .card.revela.ok{transform:none}
   .foto,.selo,.info{transform:none} .selo{transform:rotate(-4deg)}
   .card::after{display:none}
+  /* cards em 2 colunas no celular mesmo que o navegador informe uma largura maior que a tela */
+  .grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .info h4{font-size:13px}.preco{font-size:20px}.ir{font-size:13px;padding:10px 6px}.foto{margin:8px 8px 0}.info{padding:10px}
   .topo,.cookies{backdrop-filter:none;-webkit-backdrop-filter:none}
   .topo{background:rgba(10,5,8,.96)}
   .neblina{animation:none}
