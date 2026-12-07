@@ -11,7 +11,7 @@
       e clique em "Obter link".
    3. Use o link curto gerado no campo "link" do produto.
 
-   Preços, notas e vendas consultados na Shopee em 05/12/2026.
+   Preços, notas e vendas consultados na Shopee em 07/12/2026.
    ============================================================ */
 
 const IMG = (codigo) => "https://down-br.img.susercontent.com/file/" + codigo;
@@ -19,7 +19,7 @@ const IMG = (codigo) => "https://down-br.img.susercontent.com/file/" + codigo;
 window.SITE = {
   nome: "Achados do Além",
   slogan: "Os itens mais assombrosos da Shopee. Escolhidos a dedo. Dedo de quem, a gente não sabe.",
-  atualizado: "05/12/2026",
+  atualizado: "07/12/2026",
   /* ID de medição do Google Analytics (formato G-XXXXXXXXXX).
      Vazio = sem contagem de visitas e sem aviso de cookies. */
   analytics: "G-CXTD8HK17V",
@@ -87,7 +87,7 @@ window.CATEGORIAS = [
       { nome: "Caneca Caveira — O Estranho Mundo de Jack", preco: "79,99", nota: "5.0", vendidos: "+1 mil vendidos", selo: "Mais vendido", img: IMG("3eb49a6872ef040052f505f6386e4495"), link: "https://s.shopee.com.br/7VITCGee8Z" },
       { nome: "Caneca Fantasminha Halloween 300 ml", preco: "48,68", nota: "5.0", vendidos: "788 vendidos", selo: "Nota máxima", img: IMG("6b362095dad73c771164c2514493804a"), link: "https://s.shopee.com.br/70MCbLgY9U" },
       { nome: "Caneca Jason — Sexta-feira 13", preco: "72,00", nota: "5.0", vendidos: "723 vendidos", img: IMG("br-11134207-7qukw-ljojkkujhorn81"), link: "https://s.shopee.com.br/7AfcnefuoX" },
-      { nome: "Caneca Vilões do Terror na Máquina Mistério + Caixa", preco: "28,79", nota: "4.9", vendidos: "500 vendidos", img: IMG("br-11134201-7r98r-lmdkaapc7gvfb8"), link: "https://s.shopee.com.br/6fjMCjhopS" },
+      { nome: "Caneca Vilões do Terror na Máquina Mistério + Caixa", preco: "29,79", nota: "4.9", vendidos: "500 vendidos", img: IMG("br-11134201-7r98r-lmdkaapc7gvfb8"), link: "https://s.shopee.com.br/6fjMCjhopS" },
       { nome: "Caneca Chapéu de Bruxa em Porcelana", preco: "90,00", nota: "4.9", vendidos: "257 vendidos", img: IMG("br-11134207-7r98q-lmkxef1cd6iffa"), link: "https://s.shopee.com.br/6q2mP2hBUV" },
       { nome: "Caneca Filmes de Terror — Freddy, Chucky e Jason", preco: "25,90", nota: "5.0", vendidos: "192 vendidos", selo: "Mais barata", img: IMG("br-11134207-7r98o-ma4yf25bfhfr4f"), link: "https://s.shopee.com.br/3LSuEbyyem" },
       { nome: "Caneca Jason 3D Pintada à Mão em Porcelana", preco: "65,90", nota: "5.0", vendidos: "114 vendidos", img: IMG("br-11134207-81ztc-mk2jaapxl8n7f4"), link: "https://s.shopee.com.br/3VmKQuyLJp" },
